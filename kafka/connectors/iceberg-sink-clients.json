@@ -1,0 +1,28 @@
+{
+  "name": "clients-iceberg-sink",
+  "config": {
+    "connector.class": "io.tabular.iceberg.connect.IcebergSinkConnector",
+    "tasks.max": "1",
+
+    "topics": "pgclients.public.clients",
+
+    "iceberg.catalog.type": "rest",
+    "iceberg.catalog.uri": "http://rest:8181",
+    "iceberg.catalog.warehouse": "s3://warehouse/",
+    "iceberg.catalog.io-impl": "org.apache.iceberg.aws.s3.S3FileIO",
+
+    "iceberg.catalog.s3.endpoint": "http://minio:9000",
+    "iceberg.catalog.s3.path-style-access": "true",
+    "iceberg.catalog.s3.access-key-id": "admin",
+    "iceberg.catalog.s3.secret-access-key": "password",
+    "iceberg.catalog.client.region": "us-east-1",
+
+    "iceberg.tables": "raw.clients_raw",
+    "iceberg.tables.auto-create-enabled": "true",
+    "iceberg.tables.evolve-schema-enabled": "true",
+    "iceberg.tables.schema-force-optional": "true",
+
+    "iceberg.control.topic": "iceberg-connect-control",
+    "iceberg.control.commit.interval-ms": "30000"
+  }
+}

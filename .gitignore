@@ -1,0 +1,5 @@
+/connect-plugins
+/kafka/docker/confluentinc-kafka-connect-jdbc-10.8.4.zip
+/kafka/docker/debezium-connector-oracle-3.3.0.Final-plugin.tar.gz
+/kafka/docker/debezium-connector-postgres-3.3.0.Final-plugin.tar.gz
+/kafka/docker/debezium-connector-sqlserver-3.3.0.Final-plugin.tar.gz

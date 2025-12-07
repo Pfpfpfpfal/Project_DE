@@ -1,0 +1,89 @@
+services:
+# ------------------------
+# postgres cluster
+# ------------------------
+  postgres-clients:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    command:
+      - postgres
+      - -c 
+      - wal_level=logical
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_clients:/var/lib/postgresql/data
+      - ../sql/init-clients.sql:/docker-entrypoint-initdb.d/data-init.sql
+      - ./seeds:/docker-entrypoint-initdb.d/seeds:ro
+    networks:
+      - de-net
+    
+  postgres-cards:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    command:
+      - postgres
+      - -c 
+      - wal_level=logical
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata_cards:/var/lib/postgresql/data
+      - ../sql/init-cards.sql:/docker-entrypoint-initdb.d/data-init.sql
+      - ./seeds:/docker-entrypoint-initdb.d/seeds:ro
+    networks:
+      - de-net
+  
+  postgres-operations:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    command:
+      - postgres
+      - -c 
+      - wal_level=logical
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata_operations:/var/lib/postgresql/data
+      - ../sql/init-operations.sql:/docker-entrypoint-initdb.d/data-init.sql
+      - ./seeds:/docker-entrypoint-initdb.d/seeds:ro
+    networks:
+      - de-net
+
+  postgres-card_transactions:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    command:
+      - postgres
+      - -c 
+      - wal_level=logical
+    ports:
+      - "5435:5432"
+    volumes:
+      - pgdata_card_transactions:/var/lib/postgresql/data
+      - ../sql/init-card-transactions.sql:/docker-entrypoint-initdb.d/data-init.sql
+      - ./seeds:/docker-entrypoint-initdb.d/seeds:ro
+    networks:
+      - de-net
+
+volumes:
+  pgdata_clients:
+  pgdata_cards:
+  pgdata_operations:
+  pgdata_card_transactions:
+
+networks:
+  de-net:
+    external: true

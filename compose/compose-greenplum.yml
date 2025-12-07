@@ -1,0 +1,14 @@
+services:
+  greenplum:
+    image: andruche/greenplum:7
+    container_name: greenplum
+    hostname: greenplum
+    ports:
+      - "5437:5432"
+    restart: always
+    networks:
+      de-net:
+
+networks:
+  de-net:
+    external: true

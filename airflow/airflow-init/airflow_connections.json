@@ -1,0 +1,17 @@
+{
+"trino-iceberg":{
+    "conn_type":"trino",
+    "host":"trino-coordinator",
+    "port":8080,
+    "schema":"iceberg",
+    "login":"airflow"
+},
+"greenplum_dwh":{
+    "conn_type":"postgres",
+    "host":"greenplum",
+    "port":5432,
+    "schema":"dwh",
+    "login":"gpadmin",
+    "password":""
+}
+}
